@@ -2,6 +2,7 @@ import { Fragment, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { getStatus, fmt, fmtK, MONTH_KEYS, MONTH_LABELS } from '@/lib/data';
 import { useDashboard } from '@/lib/dashboard-store';
+import { getReportingPeriod } from '@/lib/reporting-period';
 import type { AgentCollectionData, AgentSettlementData, MonthKey } from '@/lib/data';
 
 
@@ -43,6 +44,7 @@ const fmtMetricValue = (val: number | null, unit: string) => {
 
 const ScorecardTab = () => {
   const { metrics, weekly, monthly, agentCollections, agentSettlements } = useDashboard();
+  const { year, quarter, reportingMonth } = getReportingPeriod();
 
   const counts = useMemo(() => {
     let outstanding = 0, exceed = 0, meet = 0, unsatisfactory = 0, poor = 0;
@@ -66,13 +68,13 @@ const ScorecardTab = () => {
             Department <span className="text-accent">Scorecard</span>
           </h1>
           <div className="mt-1.5 text-[13px] font-semibold tracking-[3px] uppercase text-muted-foreground">
-            Q1 2026 — Overall Department Performance
+            {year} Overall Performance
           </div>
         </div>
         <div className="flex flex-col items-end gap-1.5">
           <div className="rounded-lg bg-primary px-5 py-2.5 text-right">
             <div className="text-[10px] tracking-[3px] uppercase text-primary-foreground/35">Quarter</div>
-            <div className="font-display text-[16px] tracking-[2px] text-accent">Q1 2026</div>
+            <div className="font-display text-[16px] tracking-[2px] text-accent">Q{quarter} {year}</div>
           </div>
         </div>
       </div>
@@ -108,7 +110,7 @@ const ScorecardTab = () => {
         className="mb-5 overflow-hidden rounded-lg border border-border bg-card shadow-card"
       >
         <div className="flex items-center justify-between bg-primary px-6 py-4">
-          <span className="font-display text-[20px] tracking-[3px] text-primary-foreground">Monthly Metrics — Current Period</span>
+          <span className="font-display text-[20px] tracking-[3px] text-primary-foreground">Monthly Metrics — Current Period ({reportingMonth})</span>
           <span className="rounded border border-primary-foreground/15 bg-primary-foreground/10 px-3 py-1 text-[11px] font-bold tracking-[2px] uppercase text-primary-foreground/50">
             {metrics.length} Metrics
           </span>
@@ -576,7 +578,7 @@ const ScorecardTab = () => {
 
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 text-[12px] tracking-wider text-muted-foreground">
-        <span>Credit Department · Scorecard Tracker Q1 2026</span>
+        <span>Credit Department · Scorecard Tracker Q{quarter} {year}</span>
         <span>{new Date().toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })}</span>
       </div>
     </div>
